@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'img.youtube.com',
       },
-      // --- Naye Hostnames Yahan Hain ---
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',

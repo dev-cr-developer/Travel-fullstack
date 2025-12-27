@@ -1,115 +1,94 @@
-"use client"
 import React from 'react';
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Youtube, Activity, ShieldCheck, Star } from 'lucide-react';
+import Image from 'next/image';
+import { Globe, Smile, Backpack, Star, LucideIcon, Briefcase } from 'lucide-react';
 
-const HealthcareHero = () => {
+interface StatItemProps {
+  Icon: LucideIcon;
+  count: string;
+  label: string;
+}
+
+const StatItem = ({ Icon, count, label }: StatItemProps) => {
   return (
-    <div className="w-full font-sans overflow-hidden bg-white">
-      {/* Upper Hero Section */}
-      <section className="bg-[#1e3a5f] text-white pt-24 pb-44 px-6 md:px-20 relative">
-        {/* Background Decorative Circles */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00c6ab] rounded-full blur-[150px] opacity-10 -translate-y-1/2 translate-x-1/2"></div>
-        
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
-          
-          {/* Left Content */}
-          <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full backdrop-blur-md">
-              <Star size={16} className="text-[#00c6ab] fill-[#00c6ab]" />
-              <span className="text-xs font-bold uppercase tracking-widest text-[#00c6ab]">Top Rated Medical Clinic</span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl leading-[1.1] tracking-tight">
-              Your Health Journey <br />
-              Starts With <span className="text-[#00c6ab] ">Expert Care</span>
-            </h1>
-            
-            <p className="text-blue-100/70 text-lg max-w-lg leading-relaxed">
-              At MedCare, we combine cutting-edge technology with compassionate expertise 
-              to ensure your long-term wellness and vitality.
-            </p>
-
-            {/* Newsletter Input */}
-            <div className="flex flex-col sm:flex-row items-center bg-white rounded-2xl p-2 max-w-md shadow-2xl group focus-within:ring-4 ring-[#00c6ab]/20 transition-all">
-              <input 
-                type="email" 
-                placeholder="Enter email for health tips" 
-                className="w-full bg-transparent px-4 py-3 text-[#1e3a5f] font-medium outline-none placeholder:text-gray-400"
-              />
-              <button className="w-full sm:w-auto bg-[#00c6ab] hover:bg-[#00b59c] text-white px-8 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95">
-                Subscribe <ArrowUpRight size={18} />
-              </button>
-            </div>
-
-            {/* Trust Badges */}
-            <div className="flex items-center gap-6 pt-4">
-               <div className="flex items-center gap-2">
-                  <ShieldCheck className="text-[#00c6ab]" size={20} />
-                  <span className="text-xs font-bold opacity-80 uppercase tracking-tighter">ISO Certified</span>
-               </div>
-               <div className="h-4 w-[1px] bg-white/20"></div>
-               <div className="flex items-center gap-2">
-                  <div className="flex -space-x-2">
-                     {[1,2,3].map(i => <div key={i} className="w-6 h-6 rounded-full border-2 border-[#1e3a5f] bg-gray-400"></div>)}
-                  </div>
-                  <span className="text-xs font-bold opacity-80 uppercase tracking-tighter">15k+ Happy Patients</span>
-               </div>
-            </div>
-          </div>
-
-          {/* Right Image Container */}
-          <div className="relative group">
-            <div className="absolute inset-0 bg-[#00c6ab] rounded-[3rem] rotate-3 scale-105 opacity-20 blur-2xl group-hover:rotate-6 transition-transform duration-700"></div>
-            <div className="relative rounded-[3rem] overflow-hidden border-8 border-white/10 shadow-2xl aspect-[4/5] lg:aspect-auto lg:h-[600px]">
-              <img 
-                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1000" 
-                alt="Modern Healthcare" 
-                className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
-              />
-            </div>
-            
-            {/* Floating Experience Box */}
-            <div className="absolute -bottom-10 -right-6 md:right-10 bg-white p-8 rounded-3xl shadow-2xl border border-gray-100">
-               <p className="text-[#1e3a5f] text-4xl font-black leading-none">25+</p>
-               <p className="text-gray-400 text-[10px] font-bold uppercase tracking-widest mt-1">Years Expert</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Social & Bottom Bar Section */}
-      <section className="relative -mt-20 z-20 px-6">
-        <div className="max-w-7xl mx-auto bg-[#00c6ab] rounded-[2.5rem] py-10 px-10 md:px-16 flex flex-col lg:flex-row justify-between items-center text-white gap-8 shadow-[0_30px_60px_rgba(0,198,171,0.3)]">
-          
-          {/* Logo / Brand */}
-          <div className="flex items-center gap-3">
-            <div className="bg-white text-[#00c6ab] p-3 rounded-2xl shadow-lg">
-              <Activity size={28} />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-2xl font-black leading-none tracking-tighter uppercase">healthcare</span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-80">Premium Clinic</span>
-            </div>
-          </div>
-
-          {/* Center Info */}
-          <p className="text-center lg:text-left max-w-xs text-sm font-semibold leading-relaxed border-l-0 lg:border-l border-white/30 lg:pl-8">
-            Specialized surgery, routine checkups, and 24/7 emergency medical support.
-          </p>
-
-          {/* Social Icons */}
-          <div className="flex items-center gap-4 bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20">
-            <span className="text-[10px] font-bold uppercase ml-4 mr-2 hidden sm:inline">Follow Us</span>
-            {[Facebook, Instagram, Linkedin, Youtube].map((Icon, idx) => (
-              <button key={idx} className="bg-white text-[#00c6ab] hover:bg-[#1e3a5f] hover:text-white p-3 rounded-full transition-all duration-500 shadow-md">
-                <Icon size={18} />
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+    <div className="flex items-center gap-4">
+      <Icon className="text-amber-500 w-12 h-12" strokeWidth={1.5} />
+      <div className="text-left">
+        <span className="block text-5xl font-bold text-amber-500 tabular-nums">
+          {count}
+        </span>
+        <span className="text-gray-600 font-medium text-lg tracking-tight">
+          {label}
+        </span>
+      </div>
     </div>
   );
 };
 
-export default HealthcareHero;
+export default function TravllorLanding() {
+  return (
+    <main className="bg-white min-h-screen py-10 px-4 flex items-center justify-center font-sans">
+      <div className="max-w-[1400px] w-full grid grid-cols-12 gap-4">
+        
+        {/* LEFT COLUMN: 2 Vertical Images */}
+        <div className="col-span-2 flex flex-col gap-4">
+          <div className="relative h-[450px] w-full">
+            <Image src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aGltYWNoYWx8ZW58MHx8MHx8fDA%3D" alt="Camping" fill className="object-cover " />
+          </div>
+          <div className="relative h-[250px] w-full">
+            <Image src="https://images.unsplash.com/photo-1503265192943-9d7eea6fc77a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aGltYWNoYWx8ZW58MHx8MHx8fDA%3D" alt="Group" fill className="object-cover " />
+          </div>
+        </div>
+        <div className="col-span-8 flex flex-col justify-between">
+          <div className="grid grid-cols-4 gap-4">
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1608048329019-e71dccdeff3c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGhpbWFjaGFsfGVufDB8fDB8fHww" alt="Palace" fill className="object-cover  " />
+            </div>
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1597754865557-96ea6b53c9db?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGhpbWFjaGFsfGVufDB8fDB8fHww" alt="Friends" fill className="object-cover " />
+            </div>
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1652543393067-281cea9b8c02?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGhpbWFjaGFsfGVufDB8fDB8fHww" alt="Forest" fill className="object-cover  " />
+            </div>
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmFsaXxlbnwwfHwwfHx8MA%3D%3D" alt="Camera" fill className="object-cover  " />
+            </div>
+          </div>
+          <section className="text-center py-10">
+            <p className="text-gray-500 font-medium text-sm mb-2 tracking-wide">Turning Trips Into Lifelong Memories</p>
+            <h1 className="text-5xl font-bold text-[#1a1a1a] mb-12">
+              Why Choose <span className="text-amber-500">Travllor?</span>
+            </h1>
+            
+            <div className="flex justify-center items-center gap-12">
+              <StatItem Icon={Briefcase} count="800+" label="Reviews" />
+              <div className="h-16 w-[1px] bg-gray-300"></div>
+              <StatItem Icon={Globe} count="50+" label="Destinations" />
+              <div className="h-16 w-[1px] bg-gray-300"></div>
+              <StatItem Icon={Smile} count="1000+" label="Happy Customers" />
+            </div>
+          </section>
+          <div className="grid grid-cols-3 gap-4">
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YmFsaXxlbnwwfHwwfHx8MA%3D%3D" alt="Party" fill className="object-cover " />
+            </div>
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205" alt="Sparklers" fill className="object-cover " />
+            </div>
+            <div className="relative h-32 w-full">
+              <Image src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" alt="Nature" fill className="object-cover " />
+            </div>
+          </div>
+        </div>
+        <div className="col-span-2 flex flex-col gap-4">
+          <div className="relative h-[250px] w-full">
+            <Image src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YmFsaXxlbnwwfHwwfHx8MA%3D%3D" alt="Fire" fill className="object-cover grayscale" />
+          </div>
+          <div className="relative h-[450px] w-full">
+            <Image src="https://images.unsplash.com/photo-1501555088652-021faa106b9b" alt="Hiking" fill className="object-cover " />
+          </div>
+        </div>
+
+      </div>
+    </main>
+  );
+}

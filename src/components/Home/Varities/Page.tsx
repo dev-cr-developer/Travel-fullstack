@@ -1,119 +1,196 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-
-const services = [
-  { name: 'Cardiology', img: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=400', count: 24 },
-  { name: 'Pediatrics', img: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400', count: 18 },
-  { name: 'Orthopedics', img: 'https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=400', count: 15 },
-  { name: 'Neurology', img: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400', count: 12 },
-  { name: 'Dermatology', img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400', count: 20 },
-  { name: 'Oncology', img: 'https://images.unsplash.com/photo-1579152276506-2d501485bc71?w=400', count: 10 },
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  ArrowUpRight,
+  Compass,
+} from "lucide-react";
+const destinations = [
+  {
+    name: "Shimla",
+    img: "https://images.unsplash.com/photo-1657894736581-ccc35d62d9e2?w=500&auto=format&fit=crop&q=60",
+    region: "Domestic", // Changed to match your route requirement
+    price: "₹9,999",
+    properties: 12,
+    slug: "shimla-special" 
+  },
+  {
+    name: "Manali",
+    img: "https://images.unsplash.com/photo-1609920658906-8223bd289001?w=500&auto=format&fit=crop&q=60",
+    region: "Domestic",
+    price: "₹12,499",
+    properties: 24,
+    slug: "manali-adventure"
+  },
+  {
+    name: "Bali",
+    img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&auto=format&fit=crop&q=60",
+    region: "International",
+    price: "₹45,999",
+    properties: 15,
+    slug: "bali-paradise"
+  },
+  {
+    name: "Dubai",
+    img: "https://images.unsplash.com/photo-1518684079-3c830dcef090?w=500&auto=format&fit=crop&q=60",
+    region: "International",
+    price: "₹38,000",
+    properties: 10,
+    slug: "dubai-luxury"
+  },
+  {
+    name: "Kasol",
+    img: "https://images.unsplash.com/photo-1612638039814-1a67ea727114?w=500&auto=format&fit=crop&q=60",
+    region: "Domestic",
+    price: "₹8,500",
+    properties: 8,
+    slug: "kasol-treks"
+  },
+  {
+    name: "Thailand",
+    img: "https://images.unsplash.com/photo-1494949360228-4e9bde560065?w=500&auto=format&fit=crop&q=60",
+    region: "International",
+    price: "₹29,999",
+    properties: 18,
+    slug: "thailand-explorer"
+  },
 ];
 
-const HealthcareServicesSlider = () => {
+const TravelDestinationSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Responsive: Desktop pe 4 dikhenge, Mobile pe 1
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % services.length);
+    setCurrentIndex((prev) => (prev + 1) % (destinations.length - 2));
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + services.length) % services.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + (destinations.length - 2)) % (destinations.length - 2)
+    );
   };
 
   return (
-    <section className="py-20 bg-white overflow-hidden">
+    <section className="py-24 bg-[#fafbfc] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div className="max-w-2xl">
-            <span className="text-[#00c6ab] font-bold text-sm tracking-widest uppercase">
-              Specialties
-            </span>
-            <h2 className="text-4xl font-bold text-[#1e3a5f] mt-3">
-              Our Healthcare Services
+            <div className="flex items-center gap-2 mb-4">
+              <Compass className="text-[#ff5722] animate-spin-slow" size={20} />
+              <span className="text-[#ff5722]  text-xs tracking-[0.3em] uppercase">
+                Explore Destinations
+              </span>
+            </div>
+            <h2 className="text-4xl md:text-5xl text-[#1a2b48]  tracking-tight">
+              Top Trending <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5722] to-[#ff8a65]">
+                Getaways for You
+              </span>
             </h2>
-            <p className="text-gray-500 mt-4">
-              Comprehensive medical care across multiple specialties with world-class experts.
-            </p>
           </div>
 
-          {/* Custom Navigation Arrows */}
-          <div className="flex gap-3">
-            <button 
+        
+          <div className="flex gap-4">
+            <button
               onClick={prevSlide}
-              className="p-3 border-2 border-gray-100 rounded-full text-[#1e3a5f] hover:bg-[#00c6ab] hover:text-white hover:border-[#00c6ab] transition-all duration-300"
+              className="group p-4 bg-white border border-slate-100 rounded-2xl text-[#1a2b48] hover:bg-[#1a2b48] hover:text-white transition-all duration-500 shadow-sm"
             >
-              <ChevronLeft size={24} />
+              <ChevronLeft size={24} className="group-hover:-translate-x-1 transition-transform" />
             </button>
-            <button 
+            <button
               onClick={nextSlide}
-              className="p-3 border-2 border-gray-100 rounded-full text-[#1e3a5f] hover:bg-[#00c6ab] hover:text-white hover:border-[#00c6ab] transition-all duration-300"
+              className="group p-4 bg-white border border-slate-100 rounded-2xl text-[#1a2b48] hover:bg-[#1a2b48] hover:text-white transition-all duration-500 shadow-sm"
             >
-              <ChevronRight size={24} />
+              <ChevronRight size={24} className="group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         </div>
 
-        {/* Slider Area */}
+       
         <div className="relative">
-          <div 
-            className="flex transition-transform duration-500 ease-in-out gap-6"
-            style={{ transform: `translateX(-${currentIndex * (100 / 4)}%)` }} // Adjusting for 4 items
+          <div
+            className="flex transition-all duration-700 ease-[cubic-bezier(0.23, 1, 0.32, 1)] gap-8"
+            style={{ transform: `translateX(-${currentIndex * (100 / 3.5)}%)` }}
           >
-            {services.map((service, index) => (
-              <div 
-                key={index} 
-                className="min-w-[calc(100%/1)] md:min-w-[calc(100%/3)] lg:min-w-[calc(100%/4.5)] group"
-              >
-                <div className="bg-gray-50 rounded-2xl p-8 text-center border border-transparent hover:border-[#00c6ab]/20 hover:bg-white hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-all duration-500">
-                  
-                  {/* Image Container */}
-                  <div className="relative w-32 h-32 mx-auto mb-6">
-                    <div className="absolute inset-0 bg-[#00c6ab] rounded-full scale-0 group-hover:scale-105 transition-transform duration-500 opacity-10"></div>
+            {destinations.map((place, index) => {
+              const routePath = `/packages/${place.region.toLowerCase()}/${place.slug}`;
+
+              return (
+                <Link
+                  key={index}
+                  href={routePath}
+                  className="min-w-[85%] md:min-w-[45%] lg:min-w-[28%] group cursor-pointer block"
+                >
+                  <div className="relative h-[450px]  overflow-hidden bg-white border border-white shadow-xl shadow-slate-200/50 group-hover:-translate-y-2 transition-all duration-500">
                     <img
-                      src={service.img}
-                      alt={service.name}
-                      className="w-full h-full rounded-full object-cover border-4 border-white shadow-md group-hover:rotate-6 transition-transform duration-500"
+                      src={place.img}
+                      alt={place.name}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
-                    <div className="absolute -bottom-2 right-0 bg-[#1e3a5f] text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">
-                      {service.count}+ Exp
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a2b48]/90 via-[#1a2b48]/20 to-transparent" />
+                    <div className="absolute top-6 left-6">
+                      <span className="bg-white/20 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full border border-white/30">
+                        {place.region}
+                      </span>
+                    </div>
+                    <div className="absolute top-6 right-6 bg-[#ff5722] text-white px-4 py-2 rounded-2xl shadow-lg">
+                      <p className="text-[10px] font-bold uppercase tracking-tighter opacity-80 leading-none">Starting</p>
+                      <p className="text-sm font-black">{place.price}</p>
+                    </div>
+
+                    {/* Content Area */}
+                    <div className="absolute bottom-0 left-0 right-0 p-8 transform group-hover:translate-y-[-10px] transition-transform duration-500">
+                      <div className="flex items-center gap-1.5 text-[#ff5722] mb-2">
+                        <MapPin size={14} />
+                        <span className="text-[10px] font-black uppercase tracking-widest">
+                          {place.properties} Packages Available
+                        </span>
+                      </div>
+                      <h3 className="text-3xl font-black text-white mb-4">
+                        {place.name}
+                      </h3>
+
+                      <div className="flex items-center cursor-pointer gap-2 bg-white text-[#1a2b48] px-6 py-3 rounded-xl font-bold text-sm shadow-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 w-fit">
+                        View Tour <ArrowUpRight size={16} />
+                      </div>
                     </div>
                   </div>
-
-                  <h3 className="text-xl font-bold text-[#1e3a5f] mb-1 group-hover:text-[#00c6ab] transition-colors">
-                    {service.name}
-                  </h3>
-                  <p className="text-gray-400 text-xs font-medium uppercase tracking-tighter">
-                    Specialists Available
-                  </p>
-
-                  <button className="mt-6 text-sm font-bold text-[#1e3a5f] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-2 transition-all duration-300 flex items-center justify-center mx-auto gap-2">
-                    View Details <ChevronRight size={14} />
-                  </button>
-                </div>
-              </div>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
 
-        {/* Custom Progress Bar */}
-        <div className="mt-16 w-full h-1 bg-gray-100 rounded-full relative overflow-hidden">
-          <div 
-            className="absolute h-full bg-[#00c6ab] transition-all duration-500 rounded-full"
-            style={{ 
-              width: `${((currentIndex + 1) / services.length) * 100}%`,
-              left: 0 
-            }}
-          />
+        <div className="mt-16 flex items-center gap-4">
+          <div className="flex-1 h-[2px] bg-slate-200 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#ff5722] transition-all duration-500"
+              style={{
+                width: `${((currentIndex + 1) / (destinations.length - 2)) * 100}%`,
+              }}
+            />
+          </div>
+          <div className="text-[10px] font-black text-slate-400 tracking-widest uppercase">
+            0{currentIndex + 1} — 0{destinations.length}
+          </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+          animation: spin-slow 10s linear infinite;
+        }
+      `}</style>
     </section>
   );
 };
 
-export default HealthcareServicesSlider;
+export default TravelDestinationSlider;

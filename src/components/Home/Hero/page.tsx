@@ -1,108 +1,118 @@
-"use client"
+"use client";
 
-import React from 'react';
-import { Search, ShieldCheck, Star, ArrowRight, Video, User } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import EnquiryForm from '../../Shared/Form';
+import { ShieldCheck, Zap, Star, MapPin } from 'lucide-react';
 
-const HealthcareHeroV3: React.FC = () => {
+const sliderImages = [
+  "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&q=80",
+];
+
+const TravelHeroSlider: React.FC = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
+    }, 7000); 
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <section className="relative w-full min-h-screen bg-[#fafbfc] flex items-center overflow-hidden font-sans pt-20">
-      
-      {/* Soft Decorative Elements */}
-      <div className="absolute top-0 right-0 w-[40%] h-[80%] bg-gradient-to-b from-[#00c6ab]/5 to-transparent rounded-bl-[200px] -z-10"></div>
-      <div className="absolute top-1/4 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-[100px] -z-10"></div>
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-[#1a2b48]">
+   
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+           
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            // Slow duration for a professional 'dissolve' effect
+            transition={{ duration: 2.5, ease: "linear" }} 
+            className="absolute inset-0"
+          >
+       
+            <div className="absolute inset-0 bg-black/40 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1a2b48]/90 via-[#1a2b48]/20 to-transparent z-10" />
+            
+            <motion.img 
+              src={sliderImages[currentSlide]} 
+              alt="Travel Destination" 
+              className="w-full h-full object-cover"
+              // Slow zoom effect (Ken Burns effect)
+              initial={{ scale: 1.1 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 7, ease: "easeOut" }}
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="relative z-20 max-w-7xl mx-auto w-full px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-      <div className="max-w-7xl mx-auto w-full px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        {/* --- LEFT CONTENT (7 Cols) --- */}
-        <div className="lg:col-span-7 space-y-10">
-          
-          <div className="inline-flex items-center gap-3 bg-white px-4 py-2 rounded-2xl shadow-sm border border-gray-100">
-            <div className="flex -space-x-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-gray-200 overflow-hidden">
-                  <User size={20} className="m-auto mt-1 text-gray-400" />
-                </div>
-              ))}
+        <motion.div 
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1 }}
+          className="lg:col-span-7 space-y-8"
+        >
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white">
+              <Star size={14} className="text-[#ff5722] fill-[#ff5722]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Top Rated DMC for Himachal & Beyond</span>
             </div>
-            <p className="text-xs font-bold text-[#1e3a5f] uppercase tracking-tighter">
-              Joined by <span className="text-[#00c6ab]">2,400+</span> new patients this month
+
+            <h1 className="text-6xl md:text-5xl lg:text-6xl font-black text-white leading-[0.9] tracking-tighter">
+              EXPLORE <br />
+              <span className="text-[#ff5722]">UNSEEN</span> WORLD.
+            </h1>
+
+            <p className="text-lg md:text-xl text-white/80 max-w-xl leading-relaxed font-medium">
+              Ditch the ordinary. Experience bespoke luxury tours and curated adventures with India’s most trusted travel partner.
             </p>
           </div>
-
-          <h1 className="text-6xl md:text-[80px] font-black text-[#1e3a5f] leading-[0.95] tracking-tight">
-            Better Health <br />
-            <span className="text-[#00c6ab]  font-light">Better Life.</span>
-          </h1>
-
-          <p className="text-xl text-gray-500 max-w-xl leading-relaxed">
-            Experience world-class healthcare with a personal touch. From digital consultations to complex surgeries, we're with you every step.
-          </p>
-
-          {/* Clean Action Bar */}
-          <div className="flex flex-col md:flex-row items-center gap-4 bg-white p-3 rounded-[2.5rem] shadow-xl shadow-blue-900/5 max-w-2xl border border-gray-50">
-            <div className="flex-1 flex items-center gap-3 px-4 w-full border-b md:border-b-0 md:border-r border-gray-100 pb-3 md:pb-0">
-              <Search className="text-[#00c6ab]" size={22} />
-              <input 
-                type="text" 
-                placeholder="Find your specialist..." 
-                className="w-full bg-transparent outline-none text-[#1e3a5f] font-semibold placeholder:text-gray-300"
-              />
-            </div>
-            <button className="w-full md:w-auto px-10 py-4 bg-[#1e3a5f] text-white rounded-[2rem] font-bold hover:bg-[#00c6ab] transition-all duration-300 flex items-center justify-center gap-2 group">
-              Find Doctor <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
-
-          {/* Social Proof Labels */}
-          <div className="flex flex-wrap items-center gap-8">
+          <div className="flex flex-wrap gap-6 text-white/90">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="text-[#00c6ab]" size={20} />
-              <span className="text-sm font-bold text-[#1e3a5f]/60 uppercase tracking-widest">ISO 9001 Certified</span>
+              <div className="p-2 rounded-lg bg-[#ff5722]"><ShieldCheck size={20} /></div>
+              <span className="text-sm font-bold">Safe & Verified</span>
             </div>
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={16} fill="#fbbf24" color="#fbbf24" />
-              ))}
-              <span className="ml-2 text-sm font-bold text-[#1e3a5f]">4.9 (12k Reviews)</span>
+            <div className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-white/10 backdrop-blur-md"><Zap size={20} className="text-[#ff5722]" /></div>
+              <span className="text-sm font-bold">Instant Booking</span>
             </div>
-          </div>
-        </div>
-
-        {/* --- RIGHT VISUALS (5 Cols) --- */}
-        <div className="lg:col-span-5 relative">
-          
-          {/* Main Rounded Image */}
-          <div className="relative rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(30,58,95,0.2)] border-[12px] border-white">
-            <img 
-              src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG9zcGl0YWx8ZW58MHx8MHx8fDA%3D" 
-              alt="Medical Professional" 
-              className="w-full h-[600px] object-cover"
-            />
-            {/* Glass Overlay on Image */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1e3a5f]/40 to-transparent"></div>
-          </div>
-
-          {/* Interactive Floating Card: Video Consult */}
-          <div className="absolute -left-12 top-1/3 bg-white/80 backdrop-blur-xl p-5 rounded-3xl shadow-2xl border border-white flex flex-col items-center gap-3 animate-pulse-slow">
-            <div className="w-14 h-14 bg-[#00c6ab] text-white rounded-2xl flex items-center justify-center shadow-lg shadow-[#00c6ab]/40">
-              <Video size={28} />
-            </div>
-            <div className="text-center">
-              <p className="text-[10px] font-black uppercase text-[#00c6ab] tracking-widest">Live Now</p>
-              <p className="text-sm font-bold text-[#1e3a5f]">Virtual Visit</p>
+            <div className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-white/10 backdrop-blur-md"><MapPin size={20} className="text-[#ff5722]" /></div>
+              <span className="text-sm font-bold">Local Experts</span>
             </div>
           </div>
-
-          {/* Info Card: Success Rate */}
-          <div className="absolute -right-6 bottom-12 bg-[#1e3a5f] p-6 shadow-2xl text-white">
-            <p className="text-4xl font-black mb-1">98%</p>
-            <p className="text-[10px]  uppercase opacity-60 tracking-[0.2em] leading-tight">Patient <br /> Success Rate</p>
-          </div>
-
+        </motion.div>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="lg:col-span-5"
+        >
+           <div>
+              <EnquiryForm />
+           </div>
+        </motion.div>
+      </div>
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
+          <motion.div 
+            animate={{ y: [0, 15, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-1.5 h-1.5 bg-[#ff5722] rounded-full" 
+          />
         </div>
       </div>
     </section>
   );
 };
 
-export default HealthcareHeroV3;
+export default TravelHeroSlider;

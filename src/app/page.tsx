@@ -1,8 +1,7 @@
 import React from 'react'
-import Layout from '../components/Shared/Shared/page'
+import Layout from '../components/Home/Shared/Shared/page'
 import HeroBanner from '../components/Home/Hero/page'
 import AboutSection from '../components/Home/About/page'
-import HealthCareSection from '../components/Home/Health/page'
 import Testimonial from '../components/Home/Testimonial/page'
 import PropertyLocation from '../components/Home/Varities/Page'
 import Subscribe from '../components/Home/Subscribe/page'
@@ -21,7 +20,6 @@ const Home = () => {
 <HealthcareInfoCards/>
 <ServicesSection/>
 <MedicalServices/>
-<HealthCareSection/>
 <Testimonial/>
 <Subscribe/>
 <FAQSection/>
